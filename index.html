@@ -450,7 +450,7 @@
                             State: Small Mario
                         </span>
                     </h2>
-                    <p id="mario-level-subtitle" class="text-sm sm:text-base font-bold text-slate-300 mt-1">World 1-1: Meadow (~1400px)</p>
+                    <p id="mario-level-subtitle" class="text-sm sm:text-base font-bold text-slate-300 mt-1">World 1-1: Meadow (~1500px)</p>
                 </div>
 
                 <!-- HUD Status Stats -->
@@ -488,8 +488,8 @@
                         <button id="btn-left" class="bg-slate-800 active:bg-slate-600 text-white text-2xl font-black p-3 w-14 h-14 rounded-full shadow flex items-center justify-center border-2 border-slate-600 touch-btn">◀</button>
                         <button id="btn-right" class="bg-slate-800 active:bg-slate-600 text-white text-2xl font-black p-3 w-14 h-14 rounded-full shadow flex items-center justify-center border-2 border-slate-600 touch-btn">▶</button>
                     </div>
-                    <div class="text-sm sm:text-base text-slate-300 font-extrabold hidden md:block text-center">
-                        Keyboard: A/D Walk | Shift Run | Space/W Jump | F Fireball 💥
+                    <div class="text-xs sm:text-sm text-slate-300 font-extrabold hidden md:block text-center">
+                        Hit <span class="text-amber-300">❓ Blocks</span> for Power-Ups! | Stomp Goombas/Koopas/Bullets | Avoid Spikes &amp; Thwomps | A/D Walk • Shift Run • Space Jump • F Fire 💥
                     </div>
                     <div class="flex gap-3">
                         <button id="btn-run" class="bg-amber-500 active:bg-amber-600 text-slate-950 text-sm sm:text-base font-black px-4 py-3.5 rounded-full shadow border-2 border-amber-300 flex items-center justify-center touch-btn">RUN 🏃</button>
@@ -628,13 +628,19 @@
     <div id="mario-question-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-slate-900 border-8 border-amber-400 rounded-3xl p-6 sm:p-8 max-w-2xl w-full text-center shadow-2xl space-y-5">
             <div class="bg-amber-400 text-slate-950 font-black text-base px-4 py-1.5 rounded-full inline-block">
-                ❓ Personality Question Block
+                ❓ Personality Question Block — Answer for Power-Up!
             </div>
 
             <div id="mario-q-prompt" class="text-2xl sm:text-3xl font-black text-slate-100">
                 What personality word matches this picture?
             </div>
             <div id="mario-q-svg" class="w-40 h-40 mx-auto"></div>
+
+            <div>
+                <button id="mario-q-listen-btn" class="bg-sky-600 hover:bg-sky-500 text-white font-black px-5 py-2.5 rounded-2xl text-lg shadow-fun inline-flex items-center gap-2">
+                    🔊 Listen Word Hint
+                </button>
+            </div>
 
             <div id="mario-q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
@@ -956,17 +962,14 @@
                 phonicsPrompt: 'oo ... cook',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#fff7ed"/>
-                    <!-- Chef Hat -->
                     <circle cx="36" cy="26" r="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
                     <circle cx="50" cy="22" r="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
                     <circle cx="64" cy="26" r="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
                     <rect x="34" y="30" width="32" height="10" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-                    <!-- Head -->
                     <circle cx="50" cy="50" r="14" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
                     <circle cx="45" cy="48" r="2" fill="#1e293b"/>
                     <circle cx="55" cy="48" r="2" fill="#1e293b"/>
                     <path d="M45 55 Q50 60 55 55" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                    <!-- Uniform & Pan -->
                     <path d="M28 84 C28 66, 72 66, 72 84 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
                     <ellipse cx="70" cy="72" rx="14" ry="5" fill="#334155"/>
                     <line x1="56" y1="72" x2="44" y2="75" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
@@ -984,13 +987,10 @@
                 phonicsPrompt: 'oo ... foot',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#fef3c7"/>
-                    <!-- Foot & Ankle -->
                     <path d="M36 20 L54 20 L54 52 C66 56, 82 60, 82 70 C82 78, 66 80, 42 80 C28 80, 24 72, 26 60 Z" fill="#fed7aa" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/>
-                    <!-- Toes -->
                     <circle cx="80" cy="69" r="4.5" fill="#fdba74" stroke="#d97706" stroke-width="1.5"/>
                     <circle cx="74" cy="74" r="3.5" fill="#fdba74" stroke="#d97706" stroke-width="1.5"/>
                     <circle cx="67" cy="76" r="3" fill="#fdba74" stroke="#d97706" stroke-width="1.5"/>
-                    <!-- Sock Cuff -->
                     <rect x="34" y="18" width="22" height="10" rx="3" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
                 </svg>`
             },
@@ -1006,11 +1006,9 @@
                 phonicsPrompt: 'oo ... zoo',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#dcfce7"/>
-                    <!-- Zoo Arch Gate -->
                     <path d="M22 82 L22 36 Q50 16 78 36 L78 82" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
                     <rect x="32" y="24" width="36" height="16" rx="4" fill="#facc15" stroke="#a16207" stroke-width="2"/>
                     <text x="50" y="36" font-size="13" font-weight="900" fill="#78350f" text-anchor="middle">ZOO</text>
-                    <!-- Cute Giraffe & Lion peeking -->
                     <rect x="36" y="54" width="8" height="28" rx="3" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
                     <circle cx="40" cy="50" r="7" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
                     <circle cx="38" cy="49" r="1.5" fill="#1e293b"/>
@@ -1032,10 +1030,8 @@
                 phonicsPrompt: 'oo ... spoon',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#e0f2fe"/>
-                    <!-- Spoon Bowl -->
                     <ellipse cx="50" cy="32" rx="16" ry="20" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
                     <ellipse cx="48" cy="30" rx="10" ry="13" fill="#f8fafc"/>
-                    <!-- Spoon Handle -->
                     <rect x="46" y="50" width="8" height="36" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>
                 </svg>`
             },
@@ -1051,11 +1047,8 @@
                 phonicsPrompt: 'oo ... boot',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#fef9c3"/>
-                    <!-- Rain/Winter Boot -->
                     <path d="M30 22 L54 22 L54 56 C68 58, 78 62, 78 72 L78 78 L26 78 L26 26 C26 23, 28 22, 30 22 Z" fill="#ef4444" stroke="#991b1b" stroke-width="3" stroke-linejoin="round"/>
-                    <!-- Top Cuff -->
                     <rect x="26" y="22" width="28" height="8" rx="2" fill="#facc15" stroke="#991b1b" stroke-width="2"/>
-                    <!-- Sole -->
                     <rect x="24" y="75" width="56" height="7" rx="3" fill="#1e293b"/>
                 </svg>`
             },
@@ -1113,16 +1106,12 @@
                 phonicsPrompt: 'ou ... mouse',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#f1f5f9"/>
-                    <!-- Tail -->
                     <path d="M26 68 Q12 62 18 46 Q22 36 14 30" fill="none" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/>
-                    <!-- Body -->
                     <ellipse cx="48" cy="62" rx="22" ry="15" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/>
-                    <!-- Ears -->
                     <circle cx="54" cy="38" r="10" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
                     <circle cx="54" cy="38" r="5" fill="#fbcfe8"/>
                     <circle cx="68" cy="40" r="10" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
                     <circle cx="68" cy="40" r="5" fill="#fbcfe8"/>
-                    <!-- Head & Nose -->
                     <path d="M52 50 L82 62 L52 72 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
                     <circle cx="82" cy="62" r="3.5" fill="#ec4899"/>
                     <circle cx="64" cy="57" r="2.2" fill="#0f172a"/>
@@ -1140,12 +1129,10 @@
                 phonicsPrompt: 'ou ... cloud',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#38bdf8"/>
-                    <!-- Fluffy White Cloud -->
                     <circle cx="34" cy="54" r="15" fill="#ffffff"/>
                     <circle cx="50" cy="42" r="19" fill="#ffffff"/>
                     <circle cx="68" cy="52" r="15" fill="#ffffff"/>
                     <rect x="30" y="50" width="42" height="19" rx="8" fill="#ffffff"/>
-                    <!-- Friendly Smile -->
                     <circle cx="44" cy="52" r="2" fill="#0284c7"/>
                     <circle cx="58" cy="52" r="2" fill="#0284c7"/>
                     <path d="M47 58 Q51 62 55 58" stroke="#0284c7" stroke-width="2.2" fill="none" stroke-linecap="round"/>
@@ -1163,10 +1150,8 @@
                 phonicsPrompt: 'ou ... mouth',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#ffe4e6"/>
-                    <!-- Lips & Open Smile -->
                     <path d="M20 48 Q36 34 50 42 Q64 34 80 48 Q66 74 50 74 Q34 74 20 48 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="2.5"/>
                     <path d="M26 49 Q50 56 74 49 Q64 68 50 68 Q36 68 26 49 Z" fill="#881337"/>
-                    <!-- Teeth & Tongue -->
                     <path d="M32 50 Q50 54 68 50 L64 55 Q50 57 36 55 Z" fill="#ffffff"/>
                     <ellipse cx="50" cy="64" rx="11" ry="5" fill="#fb7185"/>
                 </svg>`
@@ -1229,20 +1214,15 @@
                 phonicsPrompt: 'ow ... owl',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#1e1b4b"/>
-                    <!-- Branch -->
                     <rect x="16" y="78" width="68" height="7" rx="3" fill="#92400e"/>
-                    <!-- Owl Body -->
                     <ellipse cx="50" cy="54" rx="22" ry="25" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
                     <ellipse cx="50" cy="60" rx="14" ry="15" fill="#fde68a"/>
-                    <!-- Ear Tufts -->
                     <polygon points="32,32 36,20 44,30" fill="#b45309" stroke="#78350f" stroke-width="2"/>
                     <polygon points="68,32 64,20 56,30" fill="#b45309" stroke="#78350f" stroke-width="2"/>
-                    <!-- Big Eyes -->
                     <circle cx="42" cy="42" r="8" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
                     <circle cx="58" cy="42" r="8" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
                     <circle cx="42" cy="42" r="3.5" fill="#0f172a"/>
                     <circle cx="58" cy="42" r="3.5" fill="#0f172a"/>
-                    <!-- Beak -->
                     <polygon points="47,47 53,47 50,55" fill="#facc15" stroke="#b45309" stroke-width="1.5"/>
                 </svg>`
             },
@@ -1258,7 +1238,6 @@
                 phonicsPrompt: 'ow ... brown',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#fef3c7"/>
-                    <!-- Brown Paint Splash & Crayon -->
                     <circle cx="50" cy="50" r="28" fill="#92400e" stroke="#451a03" stroke-width="3"/>
                     <circle cx="30" cy="36" r="8" fill="#92400e"/>
                     <circle cx="72" cy="62" r="7" fill="#92400e"/>
@@ -1278,10 +1257,8 @@
                 phonicsPrompt: 'ow ... crown',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#312e81"/>
-                    <!-- Golden Royal Crown -->
                     <polygon points="20,72 20,36 36,52 50,28 64,52 80,36 80,72" fill="#facc15" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
                     <rect x="20" y="66" width="60" height="10" rx="3" fill="#eab308" stroke="#b45309" stroke-width="2.5"/>
-                    <!-- Crown Jewels -->
                     <circle cx="20" cy="33" r="4" fill="#fde047"/>
                     <circle cx="50" cy="25" r="5" fill="#fde047"/>
                     <circle cx="80" cy="33" r="4" fill="#fde047"/>
@@ -1302,17 +1279,14 @@
                 phonicsPrompt: 'ow ... flower',
                 svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
                     <rect x="8" y="8" width="84" height="84" rx="18" fill="#ecfdf5"/>
-                    <!-- Stem & Leaves -->
                     <rect x="47" y="52" width="6" height="32" rx="3" fill="#16a34a"/>
                     <ellipse cx="38" cy="68" rx="10" ry="5" transform="rotate(-25 38 68)" fill="#22c55e"/>
                     <ellipse cx="62" cy="64" rx="10" ry="5" transform="rotate(25 62 64)" fill="#22c55e"/>
-                    <!-- Petals -->
                     <circle cx="50" cy="24" r="10" fill="#fb7185"/>
                     <circle cx="66" cy="34" r="10" fill="#fb7185"/>
                     <circle cx="62" cy="50" r="10" fill="#fb7185"/>
                     <circle cx="38" cy="50" r="10" fill="#fb7185"/>
                     <circle cx="34" cy="34" r="10" fill="#fb7185"/>
-                    <!-- Center -->
                     <circle cx="50" cy="39" r="11" fill="#facc15" stroke="#d97706" stroke-width="2"/>
                 </svg>`
             }
@@ -1561,6 +1535,14 @@
                     gain.gain.setValueAtTime(0.22, now);
                     gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
                     osc.start(now); osc.stop(now + 0.25);
+                } else if (type === 'checkpoint') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(659.25, now);
+                    osc.frequency.setValueAtTime(880.00, now + 0.1);
+                    osc.frequency.setValueAtTime(1046.50, now + 0.2);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now); osc.stop(now + 0.35);
                 } else if (type === 'fanfare') {
                     [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
                         const o = ctx.createOscillator(); const g = ctx.createGain();
@@ -1661,6 +1643,7 @@
             if (tabId !== 'conveyor') stopConveyorGame();
             if (tabId !== 'mario') {
                 marioGameRunning = false;
+                resetMarioKeys();
                 if (marioAnimId) {
                     cancelAnimationFrame(marioAnimId);
                     marioAnimId = null;
@@ -2285,42 +2268,53 @@
         }
 
         /* -------------------------------------------------------------
-           8. MODULE 10: SUPER MARIO PLATFORMER ENGINE (BUG-FREE & RICH OBSTACLES)
+           8. MODULE 10: SUPER MARIO PLATFORMER ENGINE (SMOOTH, BUG-FREE & RICH OBSTACLES)
         ------------------------------------------------------------- */
         let currentMarioLevel = 1;
         let marioCanvas, marioCtx, marioGameRunning = false, marioAnimId = null;
-        let marioFrameCount = 0;
+        let marioLastTime = 0;
+        let marioTimeAccumulator = 0;
 
         const mario = {
             x: 40, y: 200, width: 28, height: 36, vx: 0, vy: 0,
-            accel: 0.55, maxWalkSpeed: 4.5, maxRunSpeed: 7.0, friction: 0.82,
-            jumpPower: -12.8, gravity: 0.58, grounded: false, facing: 'right', state: 'small',
+            accel: 0.55, maxWalkSpeed: 4.5, maxRunSpeed: 6.8, friction: 0.82,
+            jumpPower: -13.0, gravity: 0.56, grounded: false, facing: 'right', state: 'small',
             invincibleTimer: 0, attackCooldown: 0, lives: 3, coyoteTimer: 0,
-            safeX: 40, safeY: 200, winning: false, winTimer: 0
+            safeX: 40, safeY: 200, winning: false, winTimer: 0,
+            onConveyor: 0, onIce: false
         };
 
         let marioKeys = { left: false, right: false, up: false, run: false };
         let marioPlatforms = [], marioBlocks = [], marioCoins = [], marioMonsters = [], marioProjectiles = [];
         let marioPipes = [], marioFireBars = [], marioSprings = [], marioSpikes = [];
         let marioThwomps = [], marioPendulums = [], marioCrumbleBlocks = [], marioCannons = [], marioBullets = [];
+        let marioLavaBubbles = [], marioCheckpoints = [];
         let marioPopups = [];
         let marioFlag = { x: 1200, y: 150, width: 25, height: 170 };
+        let marioWorldWidth = 1500;
 
         const marioThemes = {
-            1: { name: "World 1-1: Meadow", width: 1500, sky: '#0284c7', hill: '#0369a1', top: '#16a34a', base: '#854d0e', pit: 'ground' },
-            2: { name: "World 1-2: Beach", width: 1900, sky: '#38bdf8', hill: '#0284c7', top: '#fde047', base: '#d97706', pit: 'water' },
-            3: { name: "World 2-1: Forest", width: 2300, sky: '#064e3b', hill: '#065f46', top: '#22c55e', base: '#14532d', pit: 'forest' },
-            4: { name: "World 2-2: Castle", width: 2700, sky: '#18181b', hill: '#27272a', top: '#64748b', base: '#334155', pit: 'lava' },
-            5: { name: "World 3-1: Cloud", width: 3100, sky: '#020617', hill: '#0f172a', top: '#f8fafc', base: '#cbd5e1', pit: 'space' },
-            6: { name: "World 3-2: Cave", width: 3500, sky: '#0f172a', hill: '#1e293b', top: '#475569', base: '#1e293b', pit: 'abyss' },
-            7: { name: "World 4-1: Lava Fortress", width: 3900, sky: '#451a03', hill: '#7c2d12', top: '#f97316', base: '#78350f', pit: 'lava' },
-            8: { name: "World 4-2: Desert Oasis", width: 4300, sky: '#fef08a', hill: '#fde047', top: '#eab308', base: '#a16207', pit: 'sand' },
-            9: { name: "World 5-1: Ice Summit", width: 4700, sky: '#bae6fd', hill: '#7dd3fc', top: '#e0f2fe', base: '#0284c7', pit: 'water' },
-            10: { name: "World 8-4: Bowser Lair", width: 5300, sky: '#2e1065', hill: '#4c1d95', top: '#7c3aed', base: '#4c1d95', pit: 'lava' }
+            1: { name: "World 1-1: Meadow", width: 1550, sky: '#0284c7', hill: '#0369a1', top: '#16a34a', base: '#854d0e', pit: 'abyss' },
+            2: { name: "World 1-2: Beach", width: 1950, sky: '#38bdf8', hill: '#0284c7', top: '#fde047', base: '#d97706', pit: 'water' },
+            3: { name: "World 2-1: Forest", width: 2350, sky: '#064e3b', hill: '#065f46', top: '#22c55e', base: '#14532d', pit: 'abyss' },
+            4: { name: "World 2-2: Castle", width: 2750, sky: '#18181b', hill: '#27272a', top: '#64748b', base: '#334155', pit: 'lava' },
+            5: { name: "World 3-1: Cloud", width: 3150, sky: '#020617', hill: '#0f172a', top: '#f8fafc', base: '#cbd5e1', pit: 'abyss' },
+            6: { name: "World 3-2: Cave", width: 3550, sky: '#0f172a', hill: '#1e293b', top: '#475569', base: '#1e293b', pit: 'lava' },
+            7: { name: "World 4-1: Lava Fortress", width: 3950, sky: '#451a03', hill: '#7c2d12', top: '#f97316', base: '#78350f', pit: 'lava' },
+            8: { name: "World 4-2: Desert Oasis", width: 4350, sky: '#fef08a', hill: '#fde047', top: '#eab308', base: '#a16207', pit: 'water' },
+            9: { name: "World 5-1: Ice Summit", width: 4750, sky: '#bae6fd', hill: '#7dd3fc', top: '#e0f2fe', base: '#0284c7', pit: 'water' },
+            10: { name: "World 8-4: Bowser Lair", width: 5350, sky: '#2e1065', hill: '#4c1d95', top: '#7c3aed', base: '#4c1d95', pit: 'lava' }
         };
 
+        function resetMarioKeys() {
+            marioKeys.left = false;
+            marioKeys.right = false;
+            marioKeys.up = false;
+            marioKeys.run = false;
+        }
+
         function addMarioPopup(x, y, text, color = '#fde047') {
-            marioPopups.push({ x, y, text, color, life: 48 });
+            marioPopups.push({ x, y, text, color, life: 52 });
         }
 
         function updateMarioSize() {
@@ -2338,7 +2332,7 @@
         function updateMarioHUD() {
             const hud = document.getElementById('mario-form-hud');
             if (hud) {
-                if (mario.state === 'fire') hud.innerText = "State: Fire Mario 🔥 (Press F/Fire)";
+                if (mario.state === 'fire') hud.innerText = "State: Fire Mario 🔥 (Press F / FIRE)";
                 else if (mario.state === 'super') hud.innerText = "State: Super Mario 🍄";
                 else hud.innerText = "State: Small Mario";
             }
@@ -2354,6 +2348,7 @@
             btnList.forEach(b => b.className = "mario-lvl-btn px-3.5 py-1.5 rounded-xl font-black text-sm sm:text-base border bg-slate-800 text-slate-200 shrink-0");
             const activeBtn = document.getElementById(lvl === 'endless' ? 'mario-tab-endless' : `mario-tab-${lvl}`);
             if (activeBtn) activeBtn.className = "mario-lvl-btn px-3.5 py-1.5 rounded-xl font-black text-sm sm:text-base border bg-amber-500 text-slate-950 shrink-0";
+            if (mario.lives <= 0) mario.lives = 3;
             initMarioGame(lvl);
         }
 
@@ -2373,19 +2368,19 @@
         }
 
         function initMarioGame(lvl = 1) {
-            // Prevent duplicate animation loops
             if (marioAnimId) {
                 cancelAnimationFrame(marioAnimId);
                 marioAnimId = null;
             }
+            resetMarioKeys();
 
             marioCanvas = document.getElementById('marioCanvas');
             if (!marioCanvas) return;
             marioCtx = marioCanvas.getContext('2d');
 
-            mario.x = 40;
+            mario.x = 45;
             mario.y = 200;
-            mario.safeX = 40;
+            mario.safeX = 45;
             mario.safeY = 200;
             mario.vx = 0;
             mario.vy = 0;
@@ -2394,76 +2389,147 @@
             mario.invincibleTimer = 0;
             mario.winning = false;
             mario.winTimer = 0;
-            marioFrameCount = 0;
+            mario.onConveyor = 0;
+            mario.onIce = false;
+            marioTimeAccumulator = 0;
+            marioLastTime = performance.now();
+
             marioProjectiles = [];
             marioBullets = [];
             marioPopups = [];
             updateMarioSize();
             updateMarioHUD();
 
+            const levelNum = typeof lvl === 'number' ? lvl : 5;
             let theme = marioThemes[lvl] || {
                 name: "Endless Adventure Quest",
-                width: 3600 + Math.random() * 1800,
+                width: 3800 + Math.random() * 1400,
                 sky: '#0f172a',
                 hill: '#1e293b',
                 top: '#16a34a',
                 base: '#854d0e',
                 pit: 'lava'
             };
+            marioWorldWidth = theme.width;
             document.getElementById('mario-level-subtitle').innerText = `${theme.name} (~${Math.round(theme.width)}px Length)`;
 
-            // Ground & Moving Platforms
-            marioPlatforms = [
-                { x: 0, y: 320, width: 380, height: 60 }
+            // Track occupied ground intervals so obstacles NEVER spawn overlapping each other
+            const occupiedZones = [
+                { start: 0, end: 180 }, // Safe starting zone
+                { start: theme.width - 260, end: theme.width + 100 } // Safe goal zone
             ];
+            const isZoneFree = (x, w, pad = 28) => {
+                return !occupiedZones.some(z => (x - pad) < z.end && (x + w + pad) > z.start);
+            };
+            const reserveZone = (x, w) => {
+                occupiedZones.push({ start: x, end: x + w });
+            };
 
-            let pX = 380 + 55 + Math.random() * 40;
-            while (pX < theme.width - 280) {
-                const pW = 240 + Math.random() * 240;
-                marioPlatforms.push({ x: pX, y: 320, width: pW, height: 60 });
+            // 1. Ground Platforms (Standard, Conveyor Belts, & Slippery Ice Segments) + Moving Platforms + Pit Lava Bubbles
+            marioPlatforms = [
+                { x: 0, y: 320, width: 420, height: 60, surface: 'normal' }
+            ];
+            marioLavaBubbles = [];
 
-                if (Math.random() < 0.65) {
-                    const elevAxis = Math.random() < 0.5 ? 'y' : 'x';
+            let pX = 420 + 60 + Math.random() * 35; // Reasonable gap width (60-95px)
+            let lastPlatEnd = 420;
+
+            while (pX < theme.width - 320) {
+                const gapWidth = pX - lastPlatEnd;
+                // Spawn rhythmic Lava Bubble / Water Splasher inside pits (from World 2+)
+                if (levelNum >= 2 && gapWidth >= 55 && Math.random() < 0.7) {
+                    marioLavaBubbles.push({
+                        x: lastPlatEnd + gapWidth / 2 - 10,
+                        y: 375,
+                        vy: 0,
+                        timer: Math.floor(Math.random() * 80),
+                        state: 'submerged', // 'submerged' | 'warn' | 'jumping'
+                        pitType: theme.pit
+                    });
+                }
+
+                const pW = 280 + Math.random() * 240;
+                // Assign special surface types (ice in Ice Summit or later worlds; conveyor belts from W2+)
+                let surface = 'normal';
+                let conveyorDir = 0;
+                if (levelNum === 9 || (levelNum >= 6 && Math.random() < 0.25)) {
+                    surface = 'ice';
+                } else if (levelNum >= 2 && Math.random() < 0.28) {
+                    surface = 'conveyor';
+                    conveyorDir = Math.random() < 0.5 ? 1 : -1;
+                }
+
+                marioPlatforms.push({
+                    x: pX, y: 320, width: pW, height: 60,
+                    surface: surface,
+                    conveyorDir: conveyorDir
+                });
+
+                // Elevated Moving Platform placed cleanly above ground (y: 175-210 so it never collides with ground obstacles)
+                if (Math.random() < 0.6) {
+                    const elevAxis = Math.random() < 0.55 ? 'y' : 'x';
                     marioPlatforms.push({
-                        x: pX + 20 + Math.random() * Math.max(40, pW - 120),
-                        y: 185 + Math.random() * 35,
-                        width: 105,
+                        x: pX + 30 + Math.random() * Math.max(30, pW - 140),
+                        y: 185 + Math.random() * 25,
+                        width: 110,
                         height: 18,
                         moving: true,
                         axis: elevAxis,
-                        min: elevAxis === 'y' ? 145 : pX,
-                        max: elevAxis === 'y' ? 245 : pX + pW - 90,
-                        speed: 0.9 + Math.random() * 0.6,
-                        dir: Math.random() < 0.5 ? 1 : -1
+                        min: elevAxis === 'y' ? 145 : pX + 10,
+                        max: elevAxis === 'y' ? 235 : pX + pW - 115,
+                        speed: 0.85 + Math.random() * 0.45,
+                        dir: Math.random() < 0.5 ? 1 : -1,
+                        surface: 'normal'
                     });
                 }
-                pX += pW + 55 + Math.random() * 45;
+
+                lastPlatEnd = pX + pW;
+                pX += pW + 60 + Math.random() * 35;
             }
-            // Final goal platform
-            marioPlatforms.push({ x: theme.width - 240, y: 320, width: 320, height: 60 });
 
-            const isSolidGround = (x, w) => marioPlatforms.some(p => !p.moving && x >= p.x + 15 && (x + w) <= (p.x + p.width - 15));
+            // Final Goal Platform
+            marioPlatforms.push({ x: theme.width - 280, y: 320, width: 380, height: 60, surface: 'normal' });
 
-            // 1. Warp Pipes & Piranha Plants
+            const isSolidGround = (x, w) => marioPlatforms.some(
+                p => !p.moving && x >= p.x + 24 && (x + w) <= (p.x + p.width - 24)
+            );
+
+            // 2. Halfway Checkpoint Flag (for levels >= 1800px)
+            marioCheckpoints = [];
+            if (theme.width >= 1800) {
+                const midX = Math.floor(theme.width * 0.5);
+                // Find nearest solid ground near midpoint
+                const midPlat = marioPlatforms.find(p => !p.moving && midX >= p.x + 30 && midX <= p.x + p.width - 60) ||
+                                marioPlatforms.find(p => !p.moving && p.x > theme.width * 0.35);
+                if (midPlat) {
+                    const cpX = midPlat.x + Math.floor(midPlat.width * 0.5);
+                    marioCheckpoints.push({ x: cpX, y: 255, activated: false });
+                    reserveZone(cpX - 15, 50);
+                }
+            }
+
+            // 3. Warp Pipes & Piranha Plants
             marioPipes = [];
-            for (let px = 260; px < theme.width - 360; px += 250 + Math.random() * 220) {
-                if (isSolidGround(px, 46)) {
-                    const pH = 38 + Math.floor(Math.random() * 2) * 14;
+            for (let px = 240; px < theme.width - 360; px += 280 + Math.random() * 200) {
+                if (isSolidGround(px, 46) && isZoneFree(px, 46, 32)) {
+                    const pH = 40 + Math.floor(Math.random() * 2) * 14;
                     marioPipes.push({
                         x: px, y: 320 - pH, w: 46, h: pH,
                         hasPlant: Math.random() < 0.5,
-                        plantY: 0,
-                        plantDir: 1
+                        plantOffset: 0, // 0 = hidden inside pipe, up to 28 = emerged
+                        plantDir: 1,
+                        plantTimer: Math.floor(Math.random() * 60)
                     });
+                    reserveZone(px, 46);
                 }
             }
 
-            // 2. Question Blocks (Personality Quiz Blocks)
+            // 4. Question Blocks (Personality Quiz Blocks — placed above clear walking paths)
             marioBlocks = [];
-            for (let bx = 170; bx < theme.width - 320; bx += 140 + Math.random() * 140) {
+            for (let bx = 180; bx < theme.width - 340; bx += 220 + Math.random() * 160) {
                 const isHigh = Math.random() < 0.35;
                 const blockY = isHigh ? 155 : 220;
-                const count = Math.random() < 0.45 ? 2 : 1;
+                const count = Math.random() < 0.4 ? 2 : 1;
                 for (let c = 0; c < count; c++) {
                     marioBlocks.push({
                         x: bx + c * 40, y: blockY, w: 36, h: 36,
@@ -2473,16 +2539,15 @@
                 }
             }
 
-            // 3. Crumbling Donut Bridges (New Obstacle!)
+            // 5. Crumbling Donut Bridges (Placed over gaps or mid-air routes)
             marioCrumbleBlocks = [];
-            for (let cx = 395; cx < theme.width - 420; cx += 420 + Math.random() * 340) {
-                // Place over gaps or mid-air shortcuts
+            for (let cx = 425; cx < theme.width - 420; cx += 460 + Math.random() * 320) {
                 for (let i = 0; i < 2; i++) {
                     marioCrumbleBlocks.push({
                         x: cx + i * 42,
-                        y: 255,
+                        y: 265,
                         w: 38,
-                        h: 18,
+                        h: 16,
                         state: 'solid', // 'solid' | 'shaking' | 'fallen'
                         timer: 0,
                         fallY: 0
@@ -2490,112 +2555,135 @@
                 }
             }
 
-            // 4. Thwomp Falling Stone Blocks (New Obstacle!)
+            // 6. Thwomp Falling Stone Crushers (World 3+ for smooth SEN progression)
             marioThwomps = [];
-            for (let tx = 480; tx < theme.width - 450; tx += 460 + Math.random() * 360) {
-                if (isSolidGround(tx, 42)) {
-                    marioThwomps.push({
-                        x: tx,
-                        y: 65,
-                        baseY: 65,
-                        w: 42,
-                        h: 48,
-                        vy: 0,
-                        state: 'idle', // 'idle' | 'warn' | 'slam' | 'wait' | 'rise'
-                        timer: 0
-                    });
+            if (levelNum >= 3) {
+                for (let tx = 500; tx < theme.width - 440; tx += 520 + Math.random() * 340) {
+                    if (isSolidGround(tx, 42) && isZoneFree(tx, 42, 35)) {
+                        marioThwomps.push({
+                            x: tx,
+                            y: 62,
+                            baseY: 62,
+                            w: 42,
+                            h: 48,
+                            vy: 0,
+                            state: 'idle', // 'idle' | 'warn' | 'slam' | 'wait' | 'rise'
+                            timer: 0
+                        });
+                        reserveZone(tx, 42);
+                    }
                 }
             }
 
-            // 5. Swinging Pendulum Spikes (New Obstacle!)
+            // 7. Swinging Pendulum Spikes (World 4+ with clear ceiling anchor)
             marioPendulums = [];
-            for (let pnx = 620; pnx < theme.width - 480; pnx += 540 + Math.random() * 380) {
-                marioPendulums.push({
-                    ax: pnx,
-                    ay: 30,
-                    length: 135,
-                    angle: 0,
-                    speed: 0.032 + Math.random() * 0.012,
-                    phase: Math.random() * Math.PI * 2,
-                    radius: 15
-                });
+            if (levelNum >= 4) {
+                for (let pnx = 640; pnx < theme.width - 480; pnx += 580 + Math.random() * 360) {
+                    if (isZoneFree(pnx - 50, 100, 25)) {
+                        marioPendulums.push({
+                            ax: pnx,
+                            ay: 26,
+                            length: 132,
+                            angle: 0,
+                            speed: 0.03 + Math.random() * 0.01,
+                            phase: Math.random() * Math.PI * 2,
+                            radius: 14
+                        });
+                        reserveZone(pnx - 45, 90);
+                    }
+                }
             }
 
-            // 6. Bullet Bill Cannons (New Obstacle!)
+            // 8. Bullet Bill Cannons (World 2+ with visual pre-fire flash/smoke telegraph)
             marioCannons = [];
-            for (let cnx = 540; cnx < theme.width - 480; cnx += 520 + Math.random() * 380) {
-                if (isSolidGround(cnx, 38)) {
-                    marioCannons.push({
-                        x: cnx,
-                        y: 280,
-                        w: 38,
-                        h: 40,
-                        cooldown: 90 + Math.floor(Math.random() * 60)
-                    });
+            if (levelNum >= 2) {
+                for (let cnx = 540; cnx < theme.width - 460; cnx += 540 + Math.random() * 340) {
+                    if (isSolidGround(cnx, 38) && isZoneFree(cnx, 38, 35)) {
+                        marioCannons.push({
+                            x: cnx,
+                            y: 280,
+                            w: 38,
+                            h: 40,
+                            cooldown: 110 + Math.floor(Math.random() * 50),
+                            telegraph: 0
+                        });
+                        reserveZone(cnx, 38);
+                    }
                 }
             }
 
-            // 7. Rotating Fire Bars
+            // 9. Rotating Fire Bars (World 3+ positioned in clear air)
             marioFireBars = [];
-            for (let fbx = 700; fbx < theme.width - 450; fbx += 560 + Math.random() * 380) {
-                marioFireBars.push({
-                    cx: fbx,
-                    cy: 175,
-                    angle: Math.random() * Math.PI * 2,
-                    speed: 0.022 * (Math.random() < 0.5 ? 1 : -1)
-                });
+            if (levelNum >= 3) {
+                for (let fbx = 680; fbx < theme.width - 450; fbx += 580 + Math.random() * 340) {
+                    if (isZoneFree(fbx - 30, 96, 25)) {
+                        marioFireBars.push({
+                            cx: fbx,
+                            cy: 175,
+                            angle: Math.random() * Math.PI * 2,
+                            speed: 0.02 * (Math.random() < 0.5 ? 1 : -1)
+                        });
+                        reserveZone(fbx - 25, 86);
+                    }
+                }
             }
 
-            // 8. Bouncing Coiled Springs
+            // 10. Bouncing Coiled Springs (All Worlds — helpful for reaching upper coins & blocks!)
             marioSprings = [];
-            for (let sx = 300; sx < theme.width - 450; sx += 420 + Math.random() * 340) {
-                if (isSolidGround(sx, 30)) {
+            for (let sx = 280; sx < theme.width - 420; sx += 440 + Math.random() * 300) {
+                if (isSolidGround(sx, 30) && isZoneFree(sx, 30, 28)) {
                     marioSprings.push({ x: sx, y: 298, w: 30, h: 22, compress: 0 });
+                    reserveZone(sx, 30);
                 }
             }
 
-            // 9. Floor Spikes
+            // 11. Floor Spikes (Only on wide solid ground with generous clearance)
             marioSpikes = [];
-            for (let spkx = 520; spkx < theme.width - 500; spkx += 450 + Math.random() * 360) {
-                if (isSolidGround(spkx, 34)) {
+            for (let spkx = 490; spkx < theme.width - 460; spkx += 460 + Math.random() * 320) {
+                if (isSolidGround(spkx, 34) && isZoneFree(spkx, 34, 40)) {
                     marioSpikes.push({ x: spkx, y: 306, w: 34, h: 14 });
+                    reserveZone(spkx, 34);
                 }
             }
 
-            // 10. Bonus Coins
+            // 12. Bonus Coins
             marioCoins = [];
-            for (let cx = 110; cx < theme.width - 260; cx += 70 + Math.random() * 55) {
+            for (let cx = 120; cx < theme.width - 280; cx += 75 + Math.random() * 50) {
                 marioCoins.push({ x: cx, y: 245 - Math.random() * 105, collected: false });
             }
 
-            // 11. Diverse Enemies (Goomba, Koopa, Spiny, Flying Paratroopa)
+            // 13. Diverse Enemies (Goomba, Koopa, Spiny, Flying Paratroopa)
             marioMonsters = [];
-            const enemyTypes = ['goomba', 'koopa', 'spiny', 'paratroopa'];
-            for (let mx = 310; mx < theme.width - 360; mx += 230 + Math.random() * 200) {
-                if (isSolidGround(mx, 32)) {
-                    const kind = enemyTypes[Math.floor(Math.random() * enemyTypes.length)];
+            const availableEnemies = levelNum === 1
+                ? ['goomba', 'koopa']
+                : (levelNum === 2 ? ['goomba', 'koopa', 'paratroopa'] : ['goomba', 'koopa', 'spiny', 'paratroopa']);
+
+            for (let mx = 310; mx < theme.width - 360; mx += 260 + Math.random() * 190) {
+                if (isSolidGround(mx - 35, 100) && isZoneFree(mx - 35, 100, 20)) {
+                    const kind = availableEnemies[Math.floor(Math.random() * availableEnemies.length)];
                     marioMonsters.push({
                         x: mx,
-                        y: kind === 'paratroopa' ? 230 : 292,
-                        baseY: 230,
+                        y: kind === 'paratroopa' ? 235 : 292,
+                        baseY: 235,
                         width: 30,
                         height: 28,
-                        minX: mx - 50,
-                        maxX: mx + 50,
-                        speed: kind === 'spiny' ? 0.75 : 1.0,
+                        minX: mx - 42,
+                        maxX: mx + 42,
+                        speed: kind === 'spiny' ? 0.72 : 0.95,
                         dir: Math.random() < 0.5 ? 1 : -1,
                         kind: kind,
                         phase: Math.random() * Math.PI * 2,
                         alive: true
                     });
+                    reserveZone(mx - 35, 100);
                 }
             }
 
-            marioFlag = { x: theme.width - 130, y: 150, width: 25, height: 170 };
+            marioFlag = { x: theme.width - 140, y: 150, width: 25, height: 170 };
 
             setupMarioTouchControls();
             marioGameRunning = true;
-            marioLoop();
+            marioAnimId = requestAnimationFrame(marioLoop);
         }
 
         function shootMarioFireball() {
@@ -2617,6 +2705,7 @@
                 btn.onpointerdown = (e) => { e.preventDefault(); press(); };
                 btn.onpointerup = (e) => { e.preventDefault(); release(); };
                 btn.onpointerleave = (e) => { e.preventDefault(); release(); };
+                btn.onpointercancel = (e) => { e.preventDefault(); release(); };
             };
 
             bindTouch('btn-left', () => marioKeys.left = true, () => marioKeys.left = false);
@@ -2626,8 +2715,12 @@
             bindTouch('btn-attack', () => shootMarioFireball(), () => {});
         }
 
+        window.addEventListener('blur', resetMarioKeys);
+
         window.addEventListener('keydown', (e) => {
             if (currentTab === 'mario') {
+                const qModal = document.getElementById('mario-question-modal');
+                if (qModal && !qModal.classList.contains('hidden')) return;
                 if (['ArrowLeft', 'a', 'A'].includes(e.key)) marioKeys.left = true;
                 if (['ArrowRight', 'd', 'D'].includes(e.key)) marioKeys.right = true;
                 if (['Shift'].includes(e.key)) marioKeys.run = true;
@@ -2655,12 +2748,29 @@
             }
         });
 
-        function marioLoop() {
+        // Fixed-timestep 60fps simulation accumulator so 120Hz/144Hz monitors run at exact normal speed
+        const MARIO_FIXED_STEP = 1000 / 60;
+        let marioSimTick = 0;
+
+        function marioLoop(now = performance.now()) {
             if (!marioGameRunning) return;
-            marioFrameCount++;
-            updateMario();
-            renderMario();
-            marioAnimId = requestAnimationFrame(marioLoop);
+            const rawDelta = now - marioLastTime;
+            marioLastTime = now;
+            // Clamp delta to prevent huge jumps after switching browser tabs
+            const clampedDelta = Math.min(rawDelta, 50);
+            marioTimeAccumulator += clampedDelta;
+
+            while (marioTimeAccumulator >= MARIO_FIXED_STEP) {
+                marioSimTick++;
+                updateMario();
+                marioTimeAccumulator -= MARIO_FIXED_STEP;
+                if (!marioGameRunning) break;
+            }
+
+            if (marioGameRunning) {
+                renderMario();
+                marioAnimId = requestAnimationFrame(marioLoop);
+            }
         }
 
         function takeMarioDamage() {
@@ -2668,7 +2778,7 @@
             if (mario.state !== 'small') {
                 mario.state = 'small';
                 updateMarioSize();
-                mario.invincibleTimer = 95;
+                mario.invincibleTimer = 105;
                 updateMarioHUD();
                 addMarioPopup(mario.x, mario.y - 10, "SHIELD DOWN!", "#f87171");
                 playSFX('wrong');
@@ -2678,18 +2788,19 @@
                 playSFX('wrong');
                 if (mario.lives <= 0) {
                     marioGameRunning = false;
+                    resetMarioKeys();
                     showPraiseModal("Game Over! 💔", "Out of lives! Let's try the stage again.", () => {
                         mario.lives = 3;
                         initMarioGame(currentMarioLevel);
                     });
                     return;
                 }
-                // Safe respawn at last solid ground checkpoint
+                // Safe respawn at last solid ground / checkpoint
                 mario.x = mario.safeX;
-                mario.y = mario.safeY - 20;
+                mario.y = mario.safeY - 12;
                 mario.vx = 0;
                 mario.vy = 0;
-                mario.invincibleTimer = 95;
+                mario.invincibleTimer = 105;
                 addMarioPopup(mario.x, mario.y - 16, "SAFE RESPAWN!", "#38bdf8");
             }
         }
@@ -2702,14 +2813,15 @@
                 if (marioPopups[i].life <= 0) marioPopups.splice(i, 1);
             }
 
-            // Flagpole slide celebration
+            // Flagpole slide celebration (smooth slide down from touch height)
             if (mario.winning) {
                 mario.winTimer++;
                 if (mario.y + mario.height < 320) {
-                    mario.y += 3.5;
+                    mario.y = Math.min(320 - mario.height, mario.y + 3.6);
                 }
-                if (mario.winTimer === 45) {
+                if (mario.winTimer === 50) {
                     marioGameRunning = false;
+                    resetMarioKeys();
                     if (typeof currentMarioLevel === 'number' && currentMarioLevel < 10) {
                         const nextLvl = currentMarioLevel + 1;
                         showPraiseModal("World Clear! 🎉", `Completed stage! Advancing to World ${nextLvl}.`, () => {
@@ -2728,7 +2840,7 @@
             if (mario.invincibleTimer > 0) mario.invincibleTimer--;
 
             if (mario.grounded) {
-                mario.coyoteTimer = 7;
+                mario.coyoteTimer = 8;
             } else if (mario.coyoteTimer > 0) {
                 mario.coyoteTimer--;
             }
@@ -2737,18 +2849,27 @@
             const prevY = mario.y;
             const prevBottom = prevY + mario.height;
 
+            // Adjust acceleration/friction on Ice vs Normal surfaces
+            const effectiveAccel = mario.onIce ? 0.25 : mario.accel;
+            const effectiveFriction = mario.onIce ? 0.96 : mario.friction;
+
             const targetMaxSpeed = marioKeys.run ? mario.maxRunSpeed : mario.maxWalkSpeed;
             if (marioKeys.left) {
-                mario.vx -= mario.accel;
+                mario.vx -= effectiveAccel;
                 if (mario.vx < -targetMaxSpeed) mario.vx = -targetMaxSpeed;
                 mario.facing = 'left';
             } else if (marioKeys.right) {
-                mario.vx += mario.accel;
+                mario.vx += effectiveAccel;
                 if (mario.vx > targetMaxSpeed) mario.vx = targetMaxSpeed;
                 mario.facing = 'right';
             } else {
-                mario.vx *= mario.friction;
+                mario.vx *= effectiveFriction;
                 if (Math.abs(mario.vx) < 0.05) mario.vx = 0;
+            }
+
+            // Apply conveyor belt push if standing on a conveyor platform
+            if (mario.grounded && mario.onConveyor !== 0) {
+                mario.x += mario.onConveyor * 1.45;
             }
 
             mario.vy += mario.gravity;
@@ -2787,22 +2908,70 @@
             }
 
             mario.grounded = false;
+            mario.onConveyor = 0;
+            mario.onIce = false;
 
             // Platform Collisions (Swept Top Landing + Safe Checkpoint)
             marioPlatforms.forEach(p => {
                 if (mario.x + mario.width > p.x && mario.x < p.x + p.width) {
-                    if (mario.vy >= 0 && prevBottom <= p.y + 12 && mario.y + mario.height >= p.y) {
+                    if (mario.vy >= 0 && prevBottom <= p.y + 13 && mario.y + mario.height >= p.y) {
                         mario.grounded = true;
                         mario.vy = 0;
                         mario.y = p.y - mario.height;
                         if (p.moving) {
                             mario.x += p.deltaX;
                             mario.y += p.deltaY;
-                        } else if (p.width >= 100 && mario.x > p.x + 20 && mario.x < p.x + p.width - 40) {
-                            // Update safe respawn point on solid ground
-                            mario.safeX = mario.x;
-                            mario.safeY = p.y - mario.height;
+                        } else {
+                            if (p.surface === 'conveyor') mario.onConveyor = p.conveyorDir;
+                            if (p.surface === 'ice') mario.onIce = true;
+                            if (p.width >= 100 && mario.x > p.x + 24 && mario.x < p.x + p.width - 45) {
+                                mario.safeX = mario.x;
+                                mario.safeY = p.y - mario.height;
+                            }
                         }
+                    }
+                }
+            });
+
+            // Midpoint Checkpoint Flags
+            marioCheckpoints.forEach(cp => {
+                if (!cp.activated && Math.abs((mario.x + mario.width / 2) - cp.x) < 28) {
+                    cp.activated = true;
+                    mario.safeX = cp.x - 10;
+                    mario.safeY = 320 - mario.height;
+                    playSFX('checkpoint');
+                    addStarScore(2);
+                    addMarioPopup(cp.x - 25, cp.y - 18, "CHECKPOINT! +2 ⭐", "#4ade80");
+                }
+            });
+
+            // Pit Lava Bubbles / Water Splashers
+            marioLavaBubbles.forEach(lb => {
+                if (lb.state === 'submerged') {
+                    lb.timer++;
+                    if (lb.timer > 85) {
+                        lb.state = 'warn';
+                        lb.timer = 26;
+                    }
+                } else if (lb.state === 'warn') {
+                    lb.timer--;
+                    if (lb.timer <= 0) {
+                        lb.state = 'jumping';
+                        lb.y = 365;
+                        lb.vy = -11.2;
+                    }
+                } else if (lb.state === 'jumping') {
+                    lb.y += lb.vy;
+                    lb.vy += 0.36;
+                    if (lb.y > 385 && lb.vy > 0) {
+                        lb.state = 'submerged';
+                        lb.timer = 0;
+                    }
+                    // Collision check when above pit
+                    if (lb.y < 345 &&
+                        Math.abs((mario.x + mario.width / 2) - (lb.x + 10)) < 16 &&
+                        Math.abs((mario.y + mario.height / 2) - (lb.y + 10)) < 18) {
+                        takeMarioDamage();
                     }
                 }
             });
@@ -2821,7 +2990,7 @@
                 }
                 if (cb.state === 'shaking') {
                     cb.timer++;
-                    if (cb.timer > 42) {
+                    if (cb.timer > 48) {
                         cb.state = 'fallen';
                         cb.timer = 0;
                     }
@@ -2838,7 +3007,7 @@
                 }
             });
 
-            // Warp Pipes & Piranha Plants
+            // Warp Pipes & Piranha Plants (Classic Mario rule: plant stays inside if Mario is right next to/on the pipe!)
             marioPipes.forEach(pipe => {
                 if (mario.x + mario.width > pipe.x && mario.x < pipe.x + pipe.w &&
                     mario.y + mario.height > pipe.y && mario.y < pipe.y + pipe.h) {
@@ -2856,13 +3025,33 @@
                 }
 
                 if (pipe.hasPlant) {
-                    pipe.plantY += 0.35 * pipe.plantDir;
-                    if (pipe.plantY > 24 || pipe.plantY < -14) pipe.plantDir *= -1;
-                    const plantBoxY = pipe.y - 18 + pipe.plantY;
-                    if (plantBoxY < pipe.y - 4 &&
-                        mario.x + mario.width > pipe.x + 8 && mario.x < pipe.x + pipe.w - 8 &&
-                        mario.y + mario.height > plantBoxY && mario.y < pipe.y) {
-                        takeMarioDamage();
+                    const marioNearPipe = Math.abs((mario.x + mario.width / 2) - (pipe.x + pipe.w / 2)) < 48;
+                    if (pipe.plantOffset <= 0 && marioNearPipe) {
+                        // Stay safely hidden while Mario is standing on/beside the pipe
+                        pipe.plantOffset = 0;
+                    } else {
+                        if (pipe.plantTimer > 0) {
+                            pipe.plantTimer--;
+                        } else {
+                            pipe.plantOffset += 0.45 * pipe.plantDir;
+                            if (pipe.plantOffset >= 26) {
+                                pipe.plantOffset = 26;
+                                pipe.plantDir = -1;
+                                pipe.plantTimer = 55;
+                            } else if (pipe.plantOffset <= 0) {
+                                pipe.plantOffset = 0;
+                                pipe.plantDir = 1;
+                                pipe.plantTimer = 65;
+                            }
+                        }
+                    }
+
+                    if (pipe.plantOffset > 6) {
+                        const plantTopY = pipe.y - pipe.plantOffset;
+                        if (mario.x + mario.width > pipe.x + 10 && mario.x < pipe.x + pipe.w - 10 &&
+                            mario.y + mario.height > plantTopY + 3 && mario.y < pipe.y) {
+                            takeMarioDamage();
+                        }
                     }
                 }
             });
@@ -2916,7 +3105,7 @@
                 if (t.state === 'idle') {
                     if (distX < 95 && mario.y > t.y) {
                         t.state = 'warn';
-                        t.timer = 24;
+                        t.timer = 28;
                     }
                 } else if (t.state === 'warn') {
                     t.timer--;
@@ -2925,13 +3114,13 @@
                         t.vy = 1;
                     }
                 } else if (t.state === 'slam') {
-                    t.vy += 1.1;
+                    t.vy += 1.05;
                     t.y += t.vy;
                     if (t.y + t.h >= 320) {
                         t.y = 320 - t.h;
                         t.vy = 0;
                         t.state = 'wait';
-                        t.timer = 45;
+                        t.timer = 48;
                         playSFX('thwomp');
                     }
                 } else if (t.state === 'wait') {
@@ -2947,7 +3136,6 @@
                     }
                 }
 
-                // Collision with Thwomp
                 if (mario.x + mario.width > t.x + 3 && mario.x < t.x + t.w - 3 &&
                     mario.y + mario.height > t.y + 3 && mario.y < t.y + t.h - 3) {
                     takeMarioDamage();
@@ -2956,19 +3144,18 @@
 
             // Swinging Pendulum Spikes
             marioPendulums.forEach(pn => {
-                pn.angle = Math.sin(marioFrameCount * pn.speed + pn.phase) * 0.95;
+                pn.angle = Math.sin(marioSimTick * pn.speed + pn.phase) * 0.92;
                 const bobX = pn.ax + Math.sin(pn.angle) * pn.length;
                 const bobY = pn.ay + Math.cos(pn.angle) * pn.length;
                 const mCenterX = mario.x + mario.width / 2;
                 const mCenterY = mario.y + mario.height / 2;
-                if (Math.hypot(mCenterX - bobX, mCenterY - bobY) < pn.radius + 12) {
+                if (Math.hypot(mCenterX - bobX, mCenterY - bobY) < pn.radius + 11) {
                     takeMarioDamage();
                 }
             });
 
-            // Bullet Bill Cannons & Bullet Bills
+            // Bullet Bill Cannons & Bullet Bills (with visual pre-fire telegraph)
             marioCannons.forEach(c => {
-                // Solid cannon collision
                 if (mario.x + mario.width > c.x && mario.x < c.x + c.w &&
                     mario.y + mario.height > c.y && mario.y < c.y + c.h) {
                     if (mario.vy >= 0 && prevBottom <= c.y + 10) {
@@ -2984,18 +3171,22 @@
 
                 if (Math.abs(mario.x - c.x) < 620) {
                     c.cooldown--;
+                    c.telegraph = c.cooldown <= 28 ? c.cooldown : 0;
                     if (c.cooldown <= 0) {
-                        c.cooldown = 165;
+                        c.cooldown = 175;
+                        c.telegraph = 0;
                         const dir = mario.x < c.x ? -1 : 1;
                         marioBullets.push({
                             x: dir === -1 ? c.x - 24 : c.x + c.w,
                             y: c.y + 8,
-                            vx: dir * 3.4,
+                            vx: dir * 3.2,
                             w: 28,
                             h: 20,
                             alive: true
                         });
                     }
+                } else {
+                    c.telegraph = 0;
                 }
             });
 
@@ -3028,7 +3219,7 @@
                 for (let r = 14; r <= 62; r += 16) {
                     const fx = fb.cx + 18 + Math.cos(fb.angle) * r;
                     const fy = fb.cy + 18 + Math.sin(fb.angle) * r;
-                    if (Math.abs((mario.x + mario.width / 2) - fx) < 13 && Math.abs((mario.y + mario.height / 2) - fy) < 13) {
+                    if (Math.abs((mario.x + mario.width / 2) - fx) < 12 && Math.abs((mario.y + mario.height / 2) - fy) < 12) {
                         takeMarioDamage();
                     }
                 }
@@ -3058,12 +3249,11 @@
                 m.x += m.speed * m.dir;
                 if (m.x >= m.maxX || m.x <= m.minX) m.dir *= -1;
                 if (m.kind === 'paratroopa') {
-                    m.y = m.baseY + Math.sin(marioFrameCount * 0.06 + m.phase) * 32;
+                    m.y = m.baseY + Math.sin(marioSimTick * 0.055 + m.phase) * 30;
                 }
 
                 if (mario.x + mario.width > m.x + 2 && mario.x < m.x + m.width - 2 &&
                     mario.y + mario.height >= m.y && mario.y < m.y + m.height) {
-                    // Spiny has red spikes on top—cannot be stomped!
                     if (m.kind !== 'spiny' && mario.vy > 0 && prevBottom <= m.y + 14) {
                         m.alive = false;
                         mario.vy = -9.0;
@@ -3083,7 +3273,6 @@
                 proj.y += proj.vy;
                 proj.vy += 0.4;
 
-                // Bounce on solid platforms
                 marioPlatforms.forEach(p => {
                     if (proj.x > p.x && proj.x < p.x + p.width && proj.y + 8 >= p.y && proj.y < p.y + 16 && proj.vy > 0) {
                         proj.y = p.y - 8;
@@ -3091,13 +3280,11 @@
                     }
                 });
 
-                // Remove off-screen or fallen fireballs
                 if (proj.y > 390 || Math.abs(proj.x - mario.x) > 900) {
                     marioProjectiles.splice(i, 1);
                     continue;
                 }
 
-                // Hit pipes/cannons -> explode
                 let hitWall = marioPipes.some(pipe => proj.x > pipe.x && proj.x < pipe.x + pipe.w && proj.y > pipe.y && proj.y < pipe.y + pipe.h) ||
                               marioCannons.some(c => proj.x > c.x && proj.x < c.x + c.w && proj.y > c.y && proj.y < c.y + c.h);
                 if (hitWall) {
@@ -3105,7 +3292,6 @@
                     continue;
                 }
 
-                // Defeat enemies
                 for (let j = 0; j < marioMonsters.length; j++) {
                     const m = marioMonsters[j];
                     if (m.alive && Math.abs(proj.x - (m.x + m.width / 2)) < 22 && Math.abs(proj.y - (m.y + m.height / 2)) < 22) {
@@ -3119,24 +3305,32 @@
                 }
             }
 
-            // Reach Flagpole
+            // Reach Flagpole (smoothly slide down from exact touch height)
             if (mario.x + mario.width >= marioFlag.x) {
                 mario.x = marioFlag.x - 10;
                 mario.vx = 0;
                 mario.vy = 0;
                 mario.winning = true;
                 mario.winTimer = 0;
+                resetMarioKeys();
                 playSFX('fanfare');
                 addStarScore(3);
-                addMarioPopup(marioFlag.x - 20, marioFlag.y - 10, "STAGE CLEAR! +3 ⭐", "#fde047");
+                addMarioPopup(marioFlag.x - 30, Math.max(90, mario.y - 20), "STAGE CLEAR! +3 ⭐", "#fde047");
             }
         }
 
         function triggerMarioQuestion(block) {
             marioGameRunning = false;
+            resetMarioKeys();
+            if (marioAnimId) {
+                cancelAnimationFrame(marioAnimId);
+                marioAnimId = null;
+            }
             const modal = document.getElementById('mario-question-modal');
             const target = block.wordObj;
             document.getElementById('mario-q-svg').innerHTML = target.svg;
+            const listenBtn = document.getElementById('mario-q-listen-btn');
+            if (listenBtn) listenBtn.onclick = () => speakText(target.term);
 
             const options = getMultipleChoiceOptions(target);
             const container = document.getElementById('mario-q-options');
@@ -3160,8 +3354,10 @@
                         playSFX('wrong');
                         speakText("Keep trying!");
                     }
+                    marioLastTime = performance.now();
+                    marioTimeAccumulator = 0;
                     marioGameRunning = true;
-                    marioLoop();
+                    marioAnimId = requestAnimationFrame(marioLoop);
                 };
                 container.appendChild(btn);
             });
@@ -3232,7 +3428,6 @@
             if (m.dir === 1) ctx.scale(-1, 1);
 
             if (m.kind === 'goomba') {
-                // Mushroom Walker
                 ctx.fillStyle = '#92400e';
                 ctx.beginPath();
                 ctx.arc(0, -2, 14, Math.PI, 0);
@@ -3252,7 +3447,6 @@
                 ctx.fillRect(-5, -4, 2, 3);
                 ctx.fillRect(3, -4, 2, 3);
             } else if (m.kind === 'koopa') {
-                // Green Shell Turtle
                 ctx.fillStyle = '#16a34a';
                 ctx.beginPath();
                 ctx.arc(2, 0, 13, Math.PI, 0);
@@ -3268,12 +3462,10 @@
                 ctx.fillRect(-8, 5, 7, 8);
                 ctx.fillRect(4, 5, 7, 8);
             } else if (m.kind === 'spiny') {
-                // Red Spiny Hedgehog (Warning: Don't Stomp!)
                 ctx.fillStyle = '#dc2626';
                 ctx.beginPath();
                 ctx.arc(0, 2, 13, Math.PI, 0);
                 ctx.fill();
-                // White Warning Spikes
                 ctx.fillStyle = '#ffffff';
                 [[-9, -7], [0, -11], [9, -7]].forEach(([sx, sy]) => {
                     ctx.beginPath();
@@ -3287,13 +3479,11 @@
                 ctx.fillStyle = '#0f172a';
                 ctx.fillRect(-9, 3, 3, 3);
             } else if (m.kind === 'paratroopa') {
-                // Winged Flying Koopa
                 ctx.fillStyle = '#ef4444';
                 ctx.beginPath();
                 ctx.arc(2, 2, 12, Math.PI, 0);
                 ctx.fill();
-                // Flapping White Wing
-                const wingOffset = Math.sin(marioFrameCount * 0.25) * 5;
+                const wingOffset = Math.sin(marioSimTick * 0.25) * 5;
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
                 ctx.ellipse(4, -6 + wingOffset, 8, 5, -0.3, 0, Math.PI * 2);
@@ -3309,9 +3499,9 @@
         }
 
         function renderMario() {
-            let theme = marioThemes[currentMarioLevel] || { width: 3500, sky: '#0f172a', hill: '#1e293b', top: '#16a34a', base: '#854d0e' };
+            let theme = marioThemes[currentMarioLevel] || { width: marioWorldWidth, sky: '#0f172a', hill: '#1e293b', top: '#16a34a', base: '#854d0e', pit: 'lava' };
             marioCtx.clearRect(0, 0, marioCanvas.width, marioCanvas.height);
-            let cameraX = Math.max(0, mario.x - 240);
+            let cameraX = Math.max(0, Math.min(mario.x - 240, marioWorldWidth - marioCanvas.width + 140));
 
             // Sky Background
             marioCtx.fillStyle = theme.sky;
@@ -3320,7 +3510,7 @@
             // Parallax Clouds & Scenic Hills
             marioCtx.save();
             marioCtx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-            for (let cx = 80; cx < theme.width + 600; cx += 340) {
+            for (let cx = 80; cx < marioWorldWidth + 600; cx += 340) {
                 const px = cx - cameraX * 0.35;
                 marioCtx.beginPath();
                 marioCtx.arc(px, 65, 22, 0, Math.PI * 2);
@@ -3329,7 +3519,7 @@
                 marioCtx.fill();
             }
             marioCtx.fillStyle = theme.hill || 'rgba(0,0,0,0.2)';
-            for (let hx = 40; hx < theme.width + 600; hx += 420) {
+            for (let hx = 40; hx < marioWorldWidth + 600; hx += 420) {
                 const phx = hx - cameraX * 0.55;
                 marioCtx.beginPath();
                 marioCtx.arc(phx, 320, 95, Math.PI, 0);
@@ -3340,16 +3530,85 @@
             marioCtx.save();
             marioCtx.translate(-cameraX, 0);
 
-            // Platforms (Ground & Moving)
+            // Pit Lava/Water Glow Strip at Bottom of Pits
+            if (theme.pit === 'lava' || theme.pit === 'water') {
+                marioCtx.fillStyle = theme.pit === 'lava' ? 'rgba(239, 68, 68, 0.7)' : 'rgba(14, 165, 233, 0.65)';
+                marioCtx.fillRect(0, 355, marioWorldWidth + 300, 25);
+            }
+
+            // Platforms (Normal, Moving, Conveyor Belt, & Slippery Ice)
             marioPlatforms.forEach(p => {
-                marioCtx.fillStyle = p.moving ? '#f59e0b' : theme.top;
-                marioCtx.fillRect(p.x, p.y, p.width, 9);
-                marioCtx.fillStyle = p.moving ? '#b45309' : theme.base;
-                marioCtx.fillRect(p.x, p.y + 9, p.width, p.height - 9);
                 if (p.moving) {
+                    marioCtx.fillStyle = '#f59e0b';
+                    marioCtx.fillRect(p.x, p.y, p.width, 8);
+                    marioCtx.fillStyle = '#b45309';
+                    marioCtx.fillRect(p.x, p.y + 8, p.width, p.height - 8);
                     marioCtx.strokeStyle = '#fef08a';
                     marioCtx.lineWidth = 2;
                     marioCtx.strokeRect(p.x, p.y, p.width, p.height);
+                } else if (p.surface === 'conveyor') {
+                    marioCtx.fillStyle = '#334155';
+                    marioCtx.fillRect(p.x, p.y, p.width, 14);
+                    marioCtx.fillStyle = '#1e293b';
+                    marioCtx.fillRect(p.x, p.y + 14, p.width, p.height - 14);
+                    // Animated directional arrows on conveyor belt
+                    marioCtx.fillStyle = '#38bdf8';
+                    marioCtx.font = 'bold 11px sans-serif';
+                    const shift = ((marioSimTick * 1.45 * p.conveyorDir) % 28 + 28) % 28;
+                    for (let ax = p.x + 8 + shift; ax < p.x + p.width - 14; ax += 28) {
+                        marioCtx.fillText(p.conveyorDir > 0 ? '▶' : '◀', ax, p.y + 11);
+                    }
+                } else if (p.surface === 'ice') {
+                    marioCtx.fillStyle = '#bae6fd';
+                    marioCtx.fillRect(p.x, p.y, p.width, 11);
+                    marioCtx.fillStyle = '#0284c7';
+                    marioCtx.fillRect(p.x, p.y + 11, p.width, p.height - 11);
+                    marioCtx.fillStyle = '#ffffff';
+                    for (let ix = p.x + 14; ix < p.x + p.width - 14; ix += 36) {
+                        marioCtx.fillRect(ix, p.y + 2, 12, 3);
+                    }
+                } else {
+                    marioCtx.fillStyle = theme.top;
+                    marioCtx.fillRect(p.x, p.y, p.width, 9);
+                    marioCtx.fillStyle = theme.base;
+                    marioCtx.fillRect(p.x, p.y + 9, p.width, p.height - 9);
+                }
+            });
+
+            // Pit Lava Bubbles / Water Splashers
+            marioLavaBubbles.forEach(lb => {
+                if (lb.state === 'warn') {
+                    marioCtx.fillStyle = lb.pitType === 'lava' ? '#facc15' : '#e0f2fe';
+                    marioCtx.beginPath();
+                    marioCtx.arc(lb.x + 10, 354, 7 + Math.sin(marioSimTick * 0.5) * 3, 0, Math.PI * 2);
+                    marioCtx.fill();
+                } else if (lb.state === 'jumping') {
+                    marioCtx.fillStyle = lb.pitType === 'lava' ? '#f97316' : '#38bdf8';
+                    marioCtx.beginPath();
+                    marioCtx.arc(lb.x + 10, lb.y + 10, 11, 0, Math.PI * 2);
+                    marioCtx.fill();
+                    marioCtx.fillStyle = '#fef08a';
+                    marioCtx.beginPath();
+                    marioCtx.arc(lb.x + 10, lb.y + 10, 5, 0, Math.PI * 2);
+                    marioCtx.fill();
+                }
+            });
+
+            // Midpoint Checkpoint Flags
+            marioCheckpoints.forEach(cp => {
+                marioCtx.fillStyle = '#cbd5e1';
+                marioCtx.fillRect(cp.x, cp.y, 5, 65);
+                marioCtx.fillStyle = cp.activated ? '#22c55e' : '#f59e0b';
+                marioCtx.beginPath();
+                marioCtx.moveTo(cp.x + 5, cp.y + 4);
+                marioCtx.lineTo(cp.x + 32, cp.y + 14);
+                marioCtx.lineTo(cp.x + 5, cp.y + 24);
+                marioCtx.closePath();
+                marioCtx.fill();
+                if (cp.activated) {
+                    marioCtx.fillStyle = '#86efac';
+                    marioCtx.font = 'bold 11px Fredoka';
+                    marioCtx.fillText('CHECKPOINT', cp.x - 24, cp.y - 6);
                 }
             });
 
@@ -3365,24 +3624,21 @@
                 marioCtx.setLineDash([]);
             });
 
-            // Warp Pipes & Piranha Plants
+            // Warp Pipes & Piranha Plants (Fixed marioCtx reference bug!)
             marioPipes.forEach(p => {
-                if (p.hasPlant) {
-                    const py = p.y - 18 + p.plantY;
-                    if (py < p.y) {
-                        marioCtx.fillStyle = '#15803d';
-                        marioCtx.fillRect(p.x + 20, py + 12, 6, p.y - py);
-                        marioCtx.fillStyle = '#ef4444';
-                        marioCtx.beginPath();
-                        marioCtx.arc(p.x + 23, py + 8, 11, 0, Math.PI * 2);
-                        ctx.fillStyle = '#ffffff';
-                        marioCtx.fill();
-                        marioCtx.fillStyle = '#ffffff';
-                        marioCtx.beginPath();
-                        marioCtx.arc(p.x + 19, py + 5, 2.5, 0, Math.PI * 2);
-                        marioCtx.arc(p.x + 27, py + 5, 2.5, 0, Math.PI * 2);
-                        marioCtx.fill();
-                    }
+                if (p.hasPlant && p.plantOffset > 0) {
+                    const topY = p.y - p.plantOffset;
+                    marioCtx.fillStyle = '#15803d';
+                    marioCtx.fillRect(p.x + 20, topY + 12, 6, p.plantOffset);
+                    marioCtx.fillStyle = '#ef4444';
+                    marioCtx.beginPath();
+                    marioCtx.arc(p.x + 23, topY + 10, 11, 0, Math.PI * 2);
+                    marioCtx.fill();
+                    marioCtx.fillStyle = '#ffffff';
+                    marioCtx.beginPath();
+                    marioCtx.arc(p.x + 19, topY + 7, 2.5, 0, Math.PI * 2);
+                    marioCtx.arc(p.x + 27, topY + 7, 2.5, 0, Math.PI * 2);
+                    marioCtx.fill();
                 }
                 marioCtx.fillStyle = '#16a34a';
                 marioCtx.fillRect(p.x, p.y, p.w, p.h);
@@ -3423,7 +3679,6 @@
                 marioCtx.strokeStyle = '#94a3b8';
                 marioCtx.lineWidth = 2.5;
                 marioCtx.strokeRect(t.x + warnX, t.y, t.w, t.h);
-                // Angry Eyes & Brow
                 marioCtx.fillStyle = t.state === 'warn' || t.state === 'slam' ? '#ef4444' : '#facc15';
                 marioCtx.fillRect(t.x + 8 + warnX, t.y + 15, 9, 8);
                 marioCtx.fillRect(t.x + 25 + warnX, t.y + 15, 9, 8);
@@ -3452,13 +3707,13 @@
                 marioCtx.stroke();
             });
 
-            // Bullet Bill Cannons & Bullet Bills
+            // Bullet Bill Cannons & Bullet Bills (with visual telegraph flash)
             marioCannons.forEach(c => {
                 marioCtx.fillStyle = '#1e293b';
                 marioCtx.fillRect(c.x, c.y, c.w, c.h);
-                marioCtx.fillStyle = '#0f172a';
+                marioCtx.fillStyle = c.telegraph > 0 && (c.telegraph % 6 < 3) ? '#f97316' : '#0f172a';
                 marioCtx.fillRect(c.x - 4, c.y + 4, c.w + 8, 14);
-                marioCtx.strokeStyle = '#94a3b8';
+                marioCtx.strokeStyle = c.telegraph > 0 ? '#facc15' : '#94a3b8';
                 marioCtx.lineWidth = 2;
                 marioCtx.strokeRect(c.x - 4, c.y + 4, c.w + 8, 14);
             });
@@ -3506,7 +3761,7 @@
             });
 
             // Animated Spinning Coins
-            const coinWidth = Math.max(3, Math.abs(Math.cos(marioFrameCount * 0.1)) * 8);
+            const coinWidth = Math.max(3, Math.abs(Math.cos(marioSimTick * 0.1)) * 8);
             marioCoins.forEach(c => {
                 if (!c.collected) {
                     marioCtx.fillStyle = '#facc15';
@@ -3546,7 +3801,6 @@
             marioCtx.fillStyle = '#ef4444';
             marioCtx.fillRect(marioFlag.x + 6, marioFlag.y + 6, 36, 22);
 
-            // Goal Castle
             const castleX = marioFlag.x + 65;
             marioCtx.fillStyle = '#94a3b8';
             marioCtx.fillRect(castleX, 240, 75, 80);
@@ -3569,6 +3823,39 @@
             });
 
             marioCtx.restore();
+
+            // On-Canvas SEN Stage Progress Bar (Top Center)
+            const barW = 280;
+            const barH = 12;
+            const barX = (marioCanvas.width - barW) / 2;
+            const barY = 14;
+            const progressRatio = Math.max(0, Math.min(1, mario.x / marioFlag.x));
+
+            marioCtx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+            marioCtx.fillRect(barX - 4, barY - 4, barW + 8, barH + 8);
+            marioCtx.fillStyle = '#334155';
+            marioCtx.fillRect(barX, barY, barW, barH);
+            marioCtx.fillStyle = '#22c55e';
+            marioCtx.fillRect(barX, barY, barW * progressRatio, barH);
+            marioCtx.strokeStyle = '#facc15';
+            marioCtx.lineWidth = 2;
+            marioCtx.strokeRect(barX, barY, barW, barH);
+
+            // Checkpoint marker on progress bar
+            marioCheckpoints.forEach(cp => {
+                const cpRatio = Math.max(0, Math.min(1, cp.x / marioFlag.x));
+                marioCtx.fillStyle = cp.activated ? '#4ade80' : '#facc15';
+                marioCtx.fillRect(barX + barW * cpRatio - 2, barY - 3, 4, barH + 6);
+            });
+
+            // Mario head dot & Castle flag icon on progress bar
+            marioCtx.fillStyle = '#ef4444';
+            marioCtx.beginPath();
+            marioCtx.arc(barX + barW * progressRatio, barY + barH / 2, 7, 0, Math.PI * 2);
+            marioCtx.fill();
+            marioCtx.fillStyle = '#ffffff';
+            marioCtx.font = 'bold 12px Fredoka';
+            marioCtx.fillText('🏁', barX + barW + 10, barY + 11);
         }
 
         /* -------------------------------------------------------------
@@ -3630,7 +3917,7 @@
         }
 
         /* Phonics Interactive Mini-Games with Shuffled 20-Word Deck & Progress Counter */
-        let phonicsGameMode = 'sort'; // 'sort' | 'fill' | 'listen'
+        let phonicsGameMode = 'sort';
         let phonicsDeck = [];
         let phonicsQuestionIndex = 0;
 
@@ -3687,7 +3974,6 @@
             `;
 
             if (phonicsGameMode === 'sort') {
-                // Game 1: Sound & Vowel Team Group Sort (/oo/ vs /ou/ & /ow/)
                 arena.innerHTML = `
                     <div class="space-y-6">
                         ${topBarHTML}
@@ -3717,74 +4003,78 @@
                         </div>
                     </div>
                 `;
-                setTimeout(() => speakText(target.word), 250);
-
+                speakPhonicsWord(target);
             } else if (phonicsGameMode === 'fill') {
-                // Game 2: Missing Vowel Team (oo / ou / ow)
-                const teams = ['oo', 'ou', 'ow'];
                 arena.innerHTML = `
                     <div class="space-y-6">
                         ${topBarHTML}
-                        <div class="inline-block bg-emerald-500/20 border-2 border-emerald-400 text-emerald-200 px-5 py-2 rounded-2xl text-lg sm:text-xl font-black">
-                            Game 2: Tap the missing Vowel Team (oo, ou, or ow)
+                        <div class="inline-block bg-purple-500/20 border-2 border-purple-400 text-purple-200 px-5 py-2 rounded-2xl text-lg sm:text-xl font-black">
+                            Game 2: Tap the missing Vowel Team (oo, ou, or ow)!
                         </div>
 
-                        <div class="bg-slate-950 border-4 border-slate-800 p-6 rounded-3xl max-w-md mx-auto space-y-3">
+                        <div class="bg-slate-950 border-4 border-slate-800 p-6 rounded-3xl max-w-lg mx-auto space-y-4">
                             <div class="w-36 h-36 sm:w-44 sm:h-44 mx-auto">${target.svg}</div>
-                            <div class="text-4xl sm:text-5xl font-black text-white tracking-widest">
-                                ${target.prefix}<span id="phonics-fill-slot" class="inline-block border-b-4 border-amber-400 text-amber-300 px-3 mx-1">_ _</span>${target.suffix}
-                            </div>
                             <div class="text-2xl font-bold text-slate-300">${target.chinese}</div>
-                            <button onclick="speakText('${target.word}')"
-                                    class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-5 py-2.5 rounded-2xl text-lg shadow">
-                                🔊 Hear Hint
+                            <div class="text-4xl sm:text-6xl font-black text-white tracking-widest flex items-center justify-center gap-2">
+                                <span>${target.prefix}</span>
+                                <span id="phonics-fill-slot" class="inline-block min-w-[84px] border-b-8 border-amber-400 text-amber-300 px-2">__</span>
+                                <span>${target.suffix}</span>
+                            </div>
+                            <button onclick="speakPhonicsWord(getCurrentPhonicsTarget())"
+                                    class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-5 py-2.5 rounded-2xl text-lg shadow">
+                                🔊 Listen Word
                             </button>
                         </div>
 
                         <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto">
-                            ${teams.map(t => `
-                                <button onclick="checkPhonicsFillAnswer('${t}')"
-                                        class="bg-slate-950 hover:bg-slate-800 border-4 border-slate-700 hover:border-amber-400 text-amber-300 font-black text-3xl sm:text-4xl py-6 rounded-3xl shadow-fun active:translate-y-1 transition">
-                                    ${t}
+                            ${['oo', 'ou', 'ow'].map(opt => `
+                                <button onclick="checkPhonicsFillAnswer('${opt}')"
+                                        class="bg-slate-950 hover:bg-slate-800 border-4 border-slate-700 hover:border-amber-400 text-amber-300 font-black text-3xl sm:text-5xl py-6 rounded-3xl shadow-fun active:scale-95 transition">
+                                    ${opt}
                                 </button>
                             `).join('')}
                         </div>
                     </div>
                 `;
-                setTimeout(() => speakText(target.word), 250);
-
-            } else {
-                // Game 3: Phonics Listen & Match
-                const others = PHONICS_DATA.filter(p => p.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
-                const choices = [target, ...others].sort(() => 0.5 - Math.random());
+                speakPhonicsWord(target);
+            } else if (phonicsGameMode === 'listen') {
+                const count = currentDifficulty + 1;
+                const choices = [target];
+                const pool = PHONICS_DATA.filter(p => p.id !== target.id).sort(() => 0.5 - Math.random());
+                for (let i = 0; i < count - 1; i++) {
+                    if (pool[i]) choices.push(pool[i]);
+                }
+                choices.sort(() => 0.5 - Math.random());
 
                 arena.innerHTML = `
                     <div class="space-y-6">
                         ${topBarHTML}
-                        <div class="inline-block bg-rose-500/20 border-2 border-rose-400 text-rose-200 px-5 py-2 rounded-2xl text-lg sm:text-xl font-black">
-                            Game 3: Listen to the Phonics Sound &amp; Word, then tap the matching card!
+                        <div class="inline-block bg-purple-500/20 border-2 border-purple-400 text-purple-200 px-5 py-2 rounded-2xl text-lg sm:text-xl font-black">
+                            Game 3: Listen to the phonics word and tap the matching card!
                         </div>
 
                         <div>
                             <button onclick="speakPhonicsWord(getCurrentPhonicsTarget())"
-                                    class="bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-950 font-black text-2xl sm:text-3xl px-8 py-5 rounded-3xl shadow-fun active:translate-y-1 transition inline-flex items-center gap-3">
-                                <span class="text-4xl">🔊</span> Listen Phonics &amp; Word
+                                    class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-2xl sm:text-3xl px-8 py-5 rounded-3xl shadow-fun active:translate-y-1 transition inline-flex items-center gap-3 border-2 border-amber-600">
+                                <span class="text-4xl">🔊</span> Press To Listen
                             </button>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
-                            ${choices.map(c => `
-                                <button onclick="checkPhonicsListenAnswer('${c.id}')"
-                                        class="bg-slate-950 hover:bg-slate-800 border-4 border-slate-700 hover:border-amber-400 p-5 rounded-3xl shadow-fun transition flex flex-col items-center space-y-2">
-                                    <div class="w-28 h-28 sm:w-32 sm:h-32">${c.svg}</div>
-                                    <div class="text-2xl sm:text-3xl font-black text-white">${formatPhonicsWordHTML(c)}</div>
-                                    <div class="text-lg font-bold text-slate-300">${c.chinese}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
+                            ${choices.map(opt => `
+                                <button onclick="checkPhonicsListenAnswer('${opt.id}')"
+                                        class="bg-slate-950 hover:bg-slate-800 border-4 border-slate-700 hover:border-amber-400 p-5 rounded-3xl shadow-fun flex items-center justify-center gap-5 transition active:scale-95">
+                                    <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0">${opt.svg}</div>
+                                    <div class="text-left">
+                                        <div class="text-3xl sm:text-4xl font-black text-white">${opt.word}</div>
+                                        <div class="text-lg sm:text-xl font-bold text-slate-400">${opt.chinese}</div>
+                                    </div>
                                 </button>
                             `).join('')}
                         </div>
                     </div>
                 `;
-                setTimeout(() => speakPhonicsWord(target), 300);
+                setTimeout(() => speakPhonicsWord(target), 250);
             }
         }
 
@@ -3792,13 +4082,13 @@
             const target = getCurrentPhonicsTarget();
             if (selectedGroup === target.group) {
                 playSFX('correct');
-                speakPhonicsWord(target);
-                addStarScore(2);
+                speakText(`Awesome! ${target.word}`);
+                showPraiseModal("Phonics Star! 🌟", `"${target.word}" (${target.chinese}) uses the /${target.team}/ vowel team!`);
+                addStarScore(1);
                 phonicsQuestionIndex++;
-                showPraiseModal("Phonics Star! 🌟", `"${target.word}" (${target.chinese}) uses the ${target.groupLabel} vowel team!`);
             } else {
                 playSFX('wrong');
-                speakText("Try again!");
+                speakText("Listen closely to the vowel sound and try again!");
             }
         }
 
@@ -3806,15 +4096,15 @@
             const target = getCurrentPhonicsTarget();
             if (selectedTeam === target.team) {
                 const slot = document.getElementById('phonics-fill-slot');
-                if (slot) slot.innerText = target.team;
+                if (slot) slot.innerText = selectedTeam;
                 playSFX('correct');
-                speakPhonicsWord(target);
-                addStarScore(2);
+                speakText(`Correct! ${target.word}`);
+                showPraiseModal("Spelling Champion! 🎉", `You spelled "${target.word}" (${target.chinese}) with "${target.team}"!`);
+                addStarScore(1);
                 phonicsQuestionIndex++;
-                showPraiseModal("Awesome Spelling! 🎉", `You spelled "${target.word}" (${target.chinese}) with "${target.team}"!`);
             } else {
                 playSFX('wrong');
-                speakText("Try again!");
+                speakText("Try another vowel team!");
             }
         }
 
@@ -3822,13 +4112,13 @@
             const target = getCurrentPhonicsTarget();
             if (selectedId === target.id) {
                 playSFX('correct');
-                speakPhonicsWord(target);
-                addStarScore(2);
-                phonicsQuestionIndex++;
+                speakText(`Well done! ${target.word}`);
                 showPraiseModal("Super Ears! 🎧", `You matched "${target.word}" (${target.chinese})!`);
+                addStarScore(1);
+                phonicsQuestionIndex++;
             } else {
                 playSFX('wrong');
-                speakText("Listen carefully and try again!");
+                speakText("Listen again!");
             }
         }
 
@@ -3836,19 +4126,19 @@
            10. PRAISE MODAL & INITIALIZATION
         ------------------------------------------------------------- */
         let praiseCallback = null;
-        function showPraiseModal(title, desc, onClose = null) {
-            praiseCallback = onClose;
+        function showPraiseModal(title, desc, callback = null) {
             document.getElementById('praise-title').innerText = title;
             document.getElementById('praise-desc').innerText = desc;
+            praiseCallback = callback;
             document.getElementById('praise-modal').classList.remove('hidden');
-            if (typeof confetti === 'function') {
-                confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } });
-            }
+            try {
+                confetti({ particleCount: 55, spread: 65, origin: { y: 0.6 } });
+            } catch (e) {}
         }
 
         function closePraiseModal() {
             document.getElementById('praise-modal').classList.add('hidden');
-            if (typeof praiseCallback === 'function') {
+            if (praiseCallback) {
                 const cb = praiseCallback;
                 praiseCallback = null;
                 cb();
@@ -3857,10 +4147,10 @@
             }
         }
 
-        window.onload = function() {
-            buildShuffledPhonicsDeck();
+        window.onload = () => {
             renderFlashcards();
             renderPhonicsLearnCards();
+            buildShuffledPhonicsDeck();
         };
     </script>
 </body>
